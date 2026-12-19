@@ -20,14 +20,20 @@ Component matrix:
 - Modifiers: pskN, alone or combined (e.g. NNpsk0, XXpsk3, NNpsk0+psk2, XXpsk0+psk1+psk2+psk3). Unsupported: fallback, hfs
 - Additional features (unsupported for now): rekeying, out-of-order transport.
 
+## Install
+
+```sh
+npm install @tinfoilsh/noise
+```
+
 ## Example usage
 
 ``` typescript
 import { generateKeypair, Handshake } from "@tinfoilsh/noise";
 
 const server = generateKeypair();
-const initiator = Handshake.initiator({ protocol: "Noise_NK_25519_ChaChaPoly_BLAKE2s", remoteStaticPublicKe: server.publicKey })
-const responder = Handshake.initiator({ protocol: "Noise_NK_25519_ChaChaPoly_BLAKE2s", remoteStaticPublicKe: server. privateKey })
+const initiator = Handshake.initiator({ protocol: "Noise_NK_25519_ChaChaPoly_BLAKE2s", remoteStaticPublicKey: server.publicKey })
+const responder = Handshake.responder({ protocol: "Noise_NK_25519_ChaChaPoly_BLAKE2s", staticPrivateKey: server.privateKey })
 
 responder.readMessage(initiator.writeMessage()) // -> e, es
 initiator.readMessage(responder.writeMessage()) // <- e, ee
