@@ -2,6 +2,11 @@
   "name": "@tinfoilsh/noise",
   "version": "0.1.0-rc.1",
   "description": "Noise Protocol Framework implementation built on top of the noble suite",
+  "author": "Tinfoil",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tinfoilsh/noise.git"
+  },
   "license": "MIT",
   "type": "module",
   "packageManager": "bun@1.4.3",
@@ -13,7 +18,9 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "rm -rf dist && bun build src/index.ts --outdir dist --target browser --format esm --packages external && tsc -p tsconfig.build.json",
